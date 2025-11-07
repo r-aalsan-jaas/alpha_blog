@@ -1,0 +1,13 @@
+<h1>This is Article Page</h1>
+
+<%= link_to "New User", "/articles/new"  %>
+
+<% @articles.each do |article|%>
+    <ul>
+        <li><%= article.title %> | <%= article.description %> |
+            <%= link_to "Show", "/articles/#{article.id}" %> | 
+            <%= link_to "Edit", "/articles/#{article.id}/edit" %> | 
+            <%= button_to "Delete", article, method: :delete%>
+            
+    </ul>
+<% end %>
