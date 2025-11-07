@@ -1,0 +1,21 @@
+<h1>New User Registration</h1>
+
+<%= form_with(model: @user, local: true) do |form| %>
+  
+    <%= form.label :username %>
+    <%= form.text_field :username %>
+    
+    <br><br>
+
+    <%= form.label :email %>
+    <%= form.text_field :email %>
+
+    <br><br>
+
+    <%= form.submit :submit%>
+    
+    <br><br>
+
+<% end %>
+
+<%= link_to "Back", "/users"%>
