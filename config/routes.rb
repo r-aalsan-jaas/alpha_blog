@@ -20,7 +20,7 @@ Rails.application.routes.draw do
   # root "posts#index"
 
 
-  root 'articles#index'
+  # root 'articles#index'
 
   resources :articles
 
@@ -29,4 +29,6 @@ Rails.application.routes.draw do
 
   # resources :users
 
+
+  root 'homepages#index'
 end

@@ -1,13 +1,38 @@
 <h1>This is Article Page</h1>
 
+
+
+<table>
+    <thead>
+        <tr>
+            <th> Title </th>
+            <th> Description </th>
+            <th colspan= "3"> Action </th>
+        </tr>
+    </thead>
+    <tbody>
+        <% @articles.each do |article|%>
+            <tr>
+                <td> <%= article.title %> </td>
+                <td> <%= article.description %> </td>
+                <td> 
+                    <%= link_to "Show", "/articles/#{article.id}" %>
+                    <%= link_to "Edit", "/articles/#{article.id}/edit" %>
+                    <%= button_to "Delete", article, method: :delete%>
+                </td>
+            </tr>
+        <% end %>
+    </tbody>
+</table>
+
+
+<br/><br/>
+
 <%= link_to "New User", "/articles/new"  %>
 
-<% @articles.each do |article|%>
-    <ul>
-        <li><%= article.title %> | <%= article.description %> |
-            <%= link_to "Show", "/articles/#{article.id}" %> | 
-            <%= link_to "Edit", "/articles/#{article.id}/edit" %> | 
-            <%= button_to "Delete", article, method: :delete%>
-            
-    </ul>
-<% end %>
+<br/><br/>
+
+<%= link_to "Back", "/"%>
+
+
+
