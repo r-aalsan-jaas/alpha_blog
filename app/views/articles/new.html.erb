@@ -1,16 +1,19 @@
-<h1>New User Registration</h1>
+<div id="page-content">
+    <h1 class = "text-center mt-4">Creating New Article</h1>
 
-<%= form_with(model: @articles, local: true) do |form| %>
-  
-    <%= form.label :title %>
-    <%= form.text_field :title %><br/><br/>
+    <%= form_with(model: @articles, local: true) do |form| %>
+    
+        <%= form.label :title %>
+        <%= form.text_field :title %><br/><br/>
 
 
-    <%= form.label :description %>
-    <%= form.text_area :description %><br/><br/>
+        <%= form.label :description %>
+        <%= form.text_area :description %><br/><br/>
 
-    <%= form.submit :submit%>
+        <%= form.submit :submit%>
 
-    <%= link_to "Back", "/articles"%>
+        <%= link_to "Back", "/articles"%>
 
-<% end %>
+    <% end %>
+
+</div>

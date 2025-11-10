@@ -1,36 +1,38 @@
-<h1>This is Article Page</h1>
 
-
-
-<table class="table table-striped table-dark">
-    <thead>
-        <tr>
-            <th> Title </th>
-            <th> Description </th>
-            <th colspan= "3"> Action </th>
-        </tr>
-    </thead>
-    <tbody>
+<div id="page-content">
+    <h1 class = "text-center mt-4">Listing all Articles</h1>
+    <div class = "container">
         <% @articles.each do |article|%>
-            <tr>
-                <td> <%= article.title %> </td>
-                <td> <%= article.description %> </td>
-                <td> <%= link_to "Show", "/articles/#{article.id}" %> </td>
-                <td> <%= link_to "Edit", "/articles/#{article.id}/edit" %> </td>
-                <td> <%= button_to "Delete", article, method: :delete, class: "btn btn-link" %> </td>
-            </tr>
+            <div class = "row justify-content-md-center">
+                <div class = "col-8 mt-4 shadow p-0 mb-5 bg-white rounded">
+                    <div class="card text-center">
+                        <div class="card-header font-italic">
+                            by Jaas
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title"><%= link_to article.title, article_path(article), class: "text-success" %></h5>
+                            <p class="card-text"><%= truncate(article.description, length: 100) %></p>
+                            <%= link_to "View", article_path(article), class: "btn btn-outline-success" %>
+                            <%= link_to "Edit", edit_article_path(article), class: "btn btn-outline-info" %>
+                            <%= button_to "Delete", article_path(article), method: :delete, data: { confirm: "Are you sure?" }, form: { class: "d-inline" }, class: "btn btn-outline-danger" %>                        </div>
+                        <div class="card-footer text-muted">
+                            <small>Created <%= time_ago_in_words(article.created_at) %> ago,
+                            Updated <%= time_ago_in_words(article.updated_at) %> ago</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
         <% end %>
-    </tbody>
-</table>
+    </div>
+</div>
+
+
+
+
+
+
 
 
 <br/><br/>
 
 <%= link_to "New User", "/articles/new"  %>
-
-<br/><br/>
-
-<%= link_to "Back", "/"%>
-
-
-
