@@ -13,9 +13,9 @@ class ArticlesController < ApplicationController
     end
 
     def create
-        @article = Article.new(user_params)
-        if @article.save
-            redirect_to "/"
+        @articles = Article.new(user_params)
+        if @articles.save
+            redirect_to "/articles"
         else
             redirect_to new_article_path
         end
@@ -28,16 +28,16 @@ class ArticlesController < ApplicationController
     def update
         @article = Article.find(params[:id])
         if @article.update(user_params)
-            redirect_to "/"
+            redirect_to "/articles"
         else
-            redirect_to :edit
+            redirect_to edit_article_path
         end
     end
 
     def destroy
         @article = Article.find(params[:id])
         @article.destroy
-        redirect_to "/"
+        redirect_to "/articles"
     end
 
     def user_params
