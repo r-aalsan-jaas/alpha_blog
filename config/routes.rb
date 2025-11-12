@@ -24,13 +24,20 @@ Rails.application.routes.draw do
 
   resources :articles
 
+  # resources :users
+  post 'users', to: 'users#create'
 
+  get 'signup', to: 'users#new'
+
+  resources :users, except: [:new]
+  
   # root 'users#index'
 
-  # resources :users
+
 
 
   root 'homepages#index'
 
   resources :aboutuspages
+
 end

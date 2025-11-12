@@ -1,21 +1,3 @@
-<h1>New User Registration</h1>
+<h1 class = "text-center mt-4">Signup for Alpha Blog</h1>
 
-<%= form_with(model: @user, local: true) do |form| %>
-  
-    <%= form.label :username %>
-    <%= form.text_field :username %>
-    
-    <br><br>
-
-    <%= form.label :email %>
-    <%= form.text_field :email %>
-
-    <br><br>
-
-    <%= form.submit :submit%>
-    
-    <br><br>
-
-<% end %>
-
-<%= link_to "Back", "/users"%>
+<%= render 'form' %>
