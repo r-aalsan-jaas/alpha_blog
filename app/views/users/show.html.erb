@@ -1,12 +1,7 @@
-<h1>Users</h1>
+<h1 class = "text-center mt-4"><%= @users.username %>'s Profile</h1>
 
-User: <%= @users.username %>
+<%= gravatar_for(@users) %>
 
-<br><br>
+<h3 class = "text-center mt-4">Articles</h3>
 
-Email: <%= @users.email %>
-
-
-
-
-<%= link_to "Back", "/users" %>
+<%= render 'articles/article' %>

@@ -9,6 +9,7 @@ class UsersController < ApplicationController
     def show
         @users = User.find(params[:id])
         # @posts = @users.posts
+        @articles = @users.articles
     end
 
     def new
