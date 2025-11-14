@@ -1,12 +1,27 @@
-<h1>This is Users Pages</h1>
+<h1 class = "text-center mt-4">Alpha Bloggers</h1>
 
-<%= link_to "Create new User", "/users/new" %>
-
-<br><br>
-
-<% @users.each do |user|%>
-    <li><%= user.username %> | <%= user.email %> | 
-    <%= link_to "Show", "/users/#{user.id}" %> | 
-    <%= link_to "Edit", "/users/#{user.id}/edit" %> | 
-    <%= button_to "Destroy", user, method: :delete %>
-<% end %>
+<div class = "container">
+    <% @users.each do |user|%>
+        <div class = "row justify-content-md-center">
+            <div class = "col-8 mt-4 shadow p-0 mb-5 bg-white rounded">
+                <div class="card text-center">
+                    <div class="card-header font-italic">
+                        <%= link_to user.username, user_path(user)%>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">
+                            <p></p>
+                        </h5>
+                        <p class="card-text"><%= pluralize(user.articles.count, "article") %></p>
+                        
+                        <%= link_to "View Profile", user_path(user), class: "btn btn-outline-success" %>
+                        <%= link_to "Edit Profile", edit_user_path(user), class: "btn btn-outline-info" %>
+                    </div>
+                    <div class="card-footer text-muted">
+                        <small>Created <%= time_ago_in_words(user.created_at) %></small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    <% end %>
+</div>
